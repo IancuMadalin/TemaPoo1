@@ -3,9 +3,9 @@
 
 
 using namespace std;
-int nr_orase = 5;
-int nr_avioane = 3;
-int nr_rute = 4;
+static int nr_orase = 5;
+static int nr_avioane = 3;
+static int nr_rute = 4;
 void copy (char x[],  const char *y) {
     int i=0;
     while (y[i] != '\0') {
@@ -83,6 +83,10 @@ class avion {
         }
 
 };
+ostream& operator<<(ostream &out, avion &other) {
+    out<<"Name: "<<other.get_name()<<"\n"<<"Max distance: "<<other.get_max_distance()<<"\n"<<"Locuri: "<<other.get_locuri()<<"\n";
+    return out;
+}
 
 class oras {
     private:
@@ -136,8 +140,19 @@ class oras {
     char * get_name() {
         return name;
     }
+    float get_x_coord() const {
+        return x_coord;
+    }
+    float get_y_coord() const {
+        return y_coord;
+    }
 
 };
+
+ostream& operator<<(ostream &out, oras &other) {
+    out<<"Name: "<<other.get_name()<<"\n"<<"X coordinate: "<<other.get_x_coord()<<"\n"<<"Y coordinate: "<<other.get_y_coord()<<"\n";
+    return out;
+}
 
 class ruta {
     private:
@@ -183,7 +198,15 @@ class ruta {
     void set_oras_destinatie( oras* other) {
         oras_destinatie = other;
     }
+    friend ostream& operator<<(ostream &out, ruta &other) {
+        out<<other.oras_plecare->get_name()<<" -> "<<other.oras_destinatie->get_name()<<"\n"<<"Distanta: "<<other.oras_plecare->distance_to(*other.oras_destinatie)<<"\n"
+        <<"Avion: "<<other.plane->get_name()<<"\n";
+        return out;
+    }
 };
+
+
+
 
 void cmd_list() {
     cout<<"Apasati tasta: "<<endl;
@@ -249,6 +272,7 @@ int main() {
 
     int user_input=-1;
     int aux_user_input=-1;
+    cout<<r[3];
     cmd_list();
     while (user_input != 0) {
         if (user_input==1)
